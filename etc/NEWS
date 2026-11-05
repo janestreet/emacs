@@ -81,6 +81,14 @@ incorrectly in rare cases.
 This allows specifying the directory where the user unit file for
 systemd is installed; the default is '${prefix}/usr/lib/systemd/user'.
 
+---
+** Emacs built with GTK can now survive X server disconnects.
+When built against libX11 1.8.14 or newer, GTK Emacs no longer aborts
+when its connection to an X server is lost (for example, when the SSH
+connection carrying a forwarded display is dropped).  Frames on the
+lost display are deleted and the session continues.  Previously, any
+X disconnect killed the entire process in GTK-enabled builds.
+
 ** Mode Line
 
 *** Popup menus invoked from mode line select another window.
