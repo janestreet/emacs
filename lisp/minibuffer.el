@@ -2086,7 +2086,7 @@ If `minibuffer-completion-confirm' is `confirm-after-completion',
  `minibuffer-confirm-exit-commands', and accept the input
  otherwise."
   (interactive "P")
-  (when (completion--selected-candidate)
+  (when (completion-selected-candidate)
     (minibuffer-choose-completion t t))
   (unless no-exit
     (completion-complete-and-exit (minibuffer--completion-prompt-end) (point-max)
@@ -3165,7 +3165,7 @@ Also respects the obsolete wrapper hook `completion-in-region-functions'.
   ;; If a completion is selected, RET will choose it.
   "RET" `(menu-item "" minibuffer-choose-completion :filter
                     ,(lambda (cmd)
-                       (when (completion--selected-candidate)
+                       (when (completion-selected-candidate)
                          cmd)))
   "M-<up>"   #'minibuffer-previous-completion
   "M-<down>" #'minibuffer-next-completion
@@ -3376,7 +3376,7 @@ The completion method is determined by `completion-at-point-functions'."
 If NO-EXIT is non-nil, don't `exit-minibuffer', just insert the selected
 completion."
   (interactive "P")
-  (when (completion--selected-candidate)
+  (when (completion-selected-candidate)
     (minibuffer-choose-completion t t))
   (unless no-exit
     (exit-minibuffer)))
@@ -3523,11 +3523,15 @@ in the minibuffer window."
                     (window-buffer (active-minibuffer-window))))
         window))))
 
-(defun completion--selected-candidate ()
-  "Return the selected completion candidate if any."
+(defun completion-selected-candidate ()
+  "Return the selected completion candidate or nil if none selected."
   (when-let* ((window (minibuffer--completions-visible)))
     (with-current-buffer (window-buffer window)
       (get-text-property (point) 'completion--string))))
+
+(defun completion--selected-candidate ()
+  (declare (obsolete completion-selected-candidate "32.1"))
+  (completion-selected-candidate))
 
 (defun minibuffer-visible-completions--filter (cmd)
   "Return CMD if `minibuffer-visible-completions' bindings should be active."
